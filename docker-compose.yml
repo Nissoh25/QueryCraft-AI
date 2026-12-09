@@ -1,0 +1,55 @@
+version: '3.8'
+
+services:
+  mongo:
+    image: mongo:7
+    container_name: querycraft-mongo-20261209
+    restart: unless-stopped
+    volumes:
+      - querycraft-mongo-data:/data/db
+    networks:
+      - querycraft-net
+
+  backend:
+    build:
+      context: ./querycraft-backend
+      dockerfile: Dockerfile
+    container_name: querycraft-backend-20261209
+    restart: unless-stopped
+    ports:
+      - "5001:5001"
+    environment:
+      - NODE_ENV=production
+      - PORT=5001
+      - MONGO_URI=mongodb://mongo:27017/querycraft
+      - LLM_ENDPOINT=http://172.24.0.1:11434/api/generate
+      - DEFAULT_MODEL=qwen3.8-27b-uncensored
+      - JWT_SECRET=${JWT_SECRET:-spark-querycraft-jwt-20261209}
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY:-}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+    depends_on:
+      - mongo
+    networks:
+      - querycraft-net
+
+  frontend:
+    build:
+      context: ./querycraft-frontend
+      dockerfile: Dockerfile
+    container_name: querycraft-frontend-20261209
+    restart: unless-stopped
+    ports:
+      - "3001:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:5001
+    depends_on:
+      - backend
+    networks:
+      - querycraft-net
+
+volumes:
+  querycraft-mongo-data:
+
+networks:
+  querycraft-net:
+    driver: bridge
