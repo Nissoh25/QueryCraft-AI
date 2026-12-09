@@ -3,7 +3,7 @@ const axios = require('axios');
 const { parseLLMResponseText } = require('../utils/responseParser');
 
 const LLM_ENDPOINT = process.env.LLM_ENDPOINT || 'http://172.24.0.1:11434/api/generate';
-const DEFAULT_MODEL = process.env.DEFAULT_MODEL || 'qwen3.8-27b-uncensored';
+const DEFAULT_MODEL = process.env.DEFAULT_MODEL || 'k26v11';
 
 // If you prefer a different env name for Gemini set it here:
 const GENAI_KEY = process.env.GENAI_KEY || process.env.GOOGLE_GENAI_KEY || null;
