@@ -178,7 +178,7 @@ export default function IntroPageV2({ onShowAuth }: { onShowAuth?: () => void })
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           prompt: queryInput,
-          model: "llama3.2:1b"   // explicitly request llama for demo (optional)
+          model: "qwen27"   // SPARK local model for demo
         })
       });
       const data = await res.json();

@@ -58,46 +58,55 @@ export function ChatHeader({ selectedModel, onModelChange, onDatabaseImport, onS
 
                   <Tooltip>
                     <TooltipTrigger asChild>
-                      <SelectItem value="qwen:4b">Qwen AI</SelectItem>
+                      <SelectItem value="qwen27">Qwen 27B</SelectItem>
                     </TooltipTrigger>
                     <TooltipContent side="right" align="center" className="max-w-xs text-sm">
-                      <strong>Qwen (4B)</strong> — faster, smaller model with a lower context window; great for quick, low-latency replies.
+                      <strong>Qwen 27B Uncensored</strong> — SPARK local flagship. Best balance of speed and capability for NL-to-SQL.
                     </TooltipContent>
                   </Tooltip>
 
                   <Tooltip>
                     <TooltipTrigger asChild>
-                      <SelectItem value="gemini-2.5-flash">Gemini</SelectItem>
+                      <SelectItem value="flagship">Spark Flagship</SelectItem>
                     </TooltipTrigger>
                     <TooltipContent side="right" align="center" className="max-w-xs text-sm">
-                      <strong>Gemini</strong> — great general-purpose model with balanced speed and reasoning.
+                      <strong>Spark Flagship 27B</strong> — tuned for complex reasoning and database query generation.
                     </TooltipContent>
                   </Tooltip>
 
                   <Tooltip>
                     <TooltipTrigger asChild>
-                      <SelectItem value="phi3-mini">Phi-3 Mini</SelectItem>
+                      <SelectItem value="huihui">Huihui 27B</SelectItem>
                     </TooltipTrigger>
                     <TooltipContent side="right" align="center" className="max-w-xs text-sm">
-                      <strong>Phi-3 Mini (4K instruct)</strong> — very efficient small model with good quality and low latency.
+                      <strong>Huihui 27B (64K)</strong> — extended context window for large schema analysis.
                     </TooltipContent>
                   </Tooltip>
 
                   <Tooltip>
                     <TooltipTrigger asChild>
-                      <SelectItem value="llama3.2:1b">Llama 1B</SelectItem>
+                      <SelectItem value="heretic">Heretic 17B</SelectItem>
                     </TooltipTrigger>
                     <TooltipContent side="right" align="center" className="max-w-xs text-sm">
-                      <strong>Llama (1B)</strong> — very efficient small model with good quality and low latency.
+                      <strong>Qwen3 17B Heretic</strong> — fast, uncensored model for quick query generation.
                     </TooltipContent>
                   </Tooltip>
 
                   <Tooltip>
                     <TooltipTrigger asChild>
-                      <SelectItem value="mistral:7b-instruct">Mistral AI</SelectItem>
+                      <SelectItem value="k26v11">K26 v11</SelectItem>
                     </TooltipTrigger>
                     <TooltipContent side="right" align="center" className="max-w-xs text-sm">
-                      <strong>Mistral (7B)</strong> — larger and more capable with a bigger context window; slightly slower but better for complex prompts.
+                      <strong>K26 v11</strong> — reliable workhorse model for standard SQL generation tasks.
+                    </TooltipContent>
+                  </Tooltip>
+
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <SelectItem value="a3b">Qwen3.6 A3B</SelectItem>
+                    </TooltipTrigger>
+                    <TooltipContent side="right" align="center" className="max-w-xs text-sm">
+                      <strong>Qwen3.6 35B-A3B</strong> — MoE model, fast inference with strong reasoning.
                     </TooltipContent>
                   </Tooltip>
 
@@ -106,25 +115,7 @@ export function ChatHeader({ selectedModel, onModelChange, onDatabaseImport, onS
                       <SelectItem value="or-deepseek-r1">DeepSeek R1</SelectItem>
                     </TooltipTrigger>
                     <TooltipContent side="right" align="center" className="max-w-xs text-sm">
-                      <strong>DeepSeek R1</strong> — larger and more capable with a bigger context window.
-                    </TooltipContent>
-                  </Tooltip>
-
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <SelectItem value="or-grok-code-fast">Grok Code Fast</SelectItem>
-                    </TooltipTrigger>
-                    <TooltipContent side="right" align="center" className="max-w-xs text-sm">
-                      <strong>Grok Code Fast</strong> — optimized for code understanding and generation; ideal for database query tasks.
-                    </TooltipContent> 
-                  </Tooltip>
-
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <SelectItem value="or-qwen3-235b-a22b">Qwen3 235B A22B</SelectItem>
-                    </TooltipTrigger>
-                    <TooltipContent side="right" align="center" className="max-w-xs text-sm">
-                      <strong>Qwen3 235B A22B</strong> — state-of-the-art model with extensive knowledge and advanced reasoning.
+                      <strong>DeepSeek R1</strong> — cloud reasoning model for complex multi-step query planning.
                     </TooltipContent>
                   </Tooltip>
 
@@ -133,10 +124,10 @@ export function ChatHeader({ selectedModel, onModelChange, onDatabaseImport, onS
                       <SelectItem value="or-qwen3-coder">Qwen3 Coder</SelectItem>
                     </TooltipTrigger>
                     <TooltipContent side="right" align="center" className="max-w-xs text-sm">
-                      <strong>Qwen3 Coder</strong> — specialized for coding tasks, excellent for generating and understanding database queries.
+                      <strong>Qwen3 Coder</strong> — specialized for code and database query generation.
                     </TooltipContent>
                   </Tooltip>
-                
+
                 </TooltipProvider>
               </SelectContent>
             </Select>

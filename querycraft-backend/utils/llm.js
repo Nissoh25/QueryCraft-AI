@@ -2,8 +2,8 @@
 const axios = require('axios');
 const { parseLLMResponseText } = require('../utils/responseParser');
 
-const LLM_ENDPOINT = process.env.LLM_ENDPOINT || 'http://127.0.0.1:11434/api/generate';
-const DEFAULT_MODEL = process.env.DEFAULT_MODEL || 'mistral:7b-instruct';
+const LLM_ENDPOINT = process.env.LLM_ENDPOINT || 'http://172.24.0.1:11434/api/generate';
+const DEFAULT_MODEL = process.env.DEFAULT_MODEL || 'qwen3.8-27b-uncensored';
 
 // If you prefer a different env name for Gemini set it here:
 const GENAI_KEY = process.env.GENAI_KEY || process.env.GOOGLE_GENAI_KEY || null;
@@ -13,33 +13,44 @@ const OPENROUTER_KEY = process.env.OPENROUTER_KEY || null;
 const OPENROUTER_SITE_URL = process.env.OPENROUTER_SITE_URL || 'https://localhost';
 const OPENROUTER_APP_NAME = process.env.OPENROUTER_APP_NAME || 'QueryCraft';
 
-// Simple whitelist / mapping to avoid arbitrary model strings from client
+// SPARK fleet model whitelist — local Ollama models on spark1 (172.24.0.1:11434)
+// Plus OpenRouter cloud fallbacks for heavy reasoning tasks
 const MODEL_MAP = {
-  'mistral': 'openrouter:mistralai/mistral-7b-instruct:free',
-  'mistral:7b-instruct': 'openrouter:mistralai/mistral-7b-instruct:free',
-  'mistral:7b': 'openrouter:mistralai/mistral-7b-instruct:free',
+  // === SPARK local Ollama models (primary lane) ===
+  'qwen3.8-27b-uncensored': 'qwen3.8-27b-uncensored',
+  'qwen27': 'qwen3.8-27b-uncensored',
+  'qwen27-uncensored': 'qwen3.8-27b-uncensored',
 
-  'qwen4': 'qwen:4b',
-  'qwen:4b': 'qwen:4b',
+  'k26v11': 'k26v11',
+  'k26v11-32k': 'k26v11-32k',
+  'k26v11-8k': 'k26v11-8k',
 
-  'llama1b': 'llama3.2:1b',
-  'llama3.2:1b': 'llama3.2:1b',
+  'huihui-27b-64k': 'huihui-27b-64k',
+  'huihui': 'huihui-27b-64k',
 
-  'gemini': 'gemini-2.5-flash',
-  'gemini-2.5-flash': 'gemini-2.5-flash',
+  'qwen3-17b-heretic': 'qwen3-17b-heretic',
+  'heretic': 'qwen3-17b-heretic',
 
-  'phi3': 'phi3:mini-4k-instruct',
-  'phi3-mini': 'phi3:mini-4k-instruct',
-  'phi3-mini-4k-instruct': 'phi3:mini-4k-instruct',
-  'phi3:mini-4k-instruct': 'phi3:mini-4k-instruct',
+  'spark-flagship-27b': 'spark-flagship-27b',
+  'flagship': 'spark-flagship-27b',
 
-  // OpenRouter aliases (you can adjust / add more)
-  // Frontend should send one of these keys, not the raw openrouter: string
+  'qwen3.6:35b-a3b': 'qwen3.6:35b-a3b',
+  'a3b': 'qwen3.6:35b-a3b',
+
+  'dictalm-12b': 'DictaLM-3.0-Nemotron-12B',
+  'dictalm-24b': 'DictaLM-3.0-24B-Thinking',
+
+  'deephermes3': 'deephermes3:latest',
+
+  // === OpenRouter cloud fallbacks (heavy reasoning) ===
   'or-deepseek-r1': 'openrouter:deepseek/deepseek-r1',
-  'or-qwen2.5-72b-free': 'openrouter:qwen/qwen-2.5-72b-instruct:free',
-  'or-grok-code-fast': 'openrouter:x-ai/grok-code-fast-1',
   'or-qwen3-235b-a22b': 'openrouter:qwen/qwen3-235b-a22b:free',
   'or-qwen3-coder': 'openrouter:qwen/qwen3-coder:free',
+  'or-grok-code-fast': 'openrouter:x-ai/grok-code-fast-1',
+
+  // === Gemini (if GENAI_KEY configured) ===
+  'gemini': 'gemini-2.5-flash',
+  'gemini-2.5-flash': 'gemini-2.5-flash',
 };
 
 function normalizeModel(input) {
