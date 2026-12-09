@@ -10,7 +10,7 @@ import 'prismjs/themes/prism-tomorrow.css';
 
 import { Copy, Check, Play } from 'lucide-react';
 
-const API_BASE = process.env.NEXT_PUBLIC_API_BASE || 'https://apiquerycraft.hubzero.in';
+const API_BASE = process.env.NEXT_PUBLIC_API_BASE || 'http://localhost:5001';
 
 type SourceInfo = {
   sourceType?: 'file' | 'connection';

@@ -43,7 +43,7 @@ interface ChatAppProps {
   onLogout: () => void;
 }
 
-const API_BASE = process.env.NEXT_PUBLIC_API_BASE || 'https://apiquerycraft.hubzero.in';
+const API_BASE = process.env.NEXT_PUBLIC_API_BASE || 'http://localhost:5001';
 
 function authHeaders(): HeadersInit {
   const headers: Record<string, string> = { 'Content-Type': 'application/json' };

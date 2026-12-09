@@ -8,7 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_BASE || 'https://apiquerycraft.hubzero.in';
+const API_BASE = process.env.NEXT_PUBLIC_API_BASE || 'http://localhost:5001';
 
 type FileMeta = {
   id: string;
