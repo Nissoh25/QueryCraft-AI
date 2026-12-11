@@ -58,15 +58,6 @@ export function ChatHeader({ selectedModel, onModelChange, onDatabaseImport, onS
 
                   <Tooltip>
                     <TooltipTrigger asChild>
-                      <SelectItem value="qwen27">Qwen 27B</SelectItem>
-                    </TooltipTrigger>
-                    <TooltipContent side="right" align="center" className="max-w-xs text-sm">
-                      <strong>Qwen 27B Uncensored</strong> — SPARK local flagship. Best balance of speed and capability for NL-to-SQL.
-                    </TooltipContent>
-                  </Tooltip>
-
-                  <Tooltip>
-                    <TooltipTrigger asChild>
                       <SelectItem value="flagship">Spark Flagship</SelectItem>
                     </TooltipTrigger>
                     <TooltipContent side="right" align="center" className="max-w-xs text-sm">

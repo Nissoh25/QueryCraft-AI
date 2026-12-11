@@ -36,7 +36,7 @@ function mapServerUserToUserProfile(serverUser: ServerUser | null | undefined): 
       theme: 'system',
       notifications: true,
       autoSave: true,
-      defaultModel: 'qwen27'
+      defaultModel: 'k26v11'
     },
     _id: serverUser._id,
     role: serverUser.role,
